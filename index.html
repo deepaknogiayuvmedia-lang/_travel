@@ -1,0 +1,1519 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YaatriX — Domestic & International Tours</title>
+  <meta name="description" content="Discover domestic and international tour packages, group holidays and personalized itineraries with YaatriX." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">YaatriX<span>.</span></div>
+      <div class="loader-bar"><i id="loaderBar"></i></div>
+      <div class="loader-meta"><span>Preparing your journey</span><span id="loaderPct">0%</span></div>
+    </div>
+  </div>
+
+  <!-- 3D scene -->
+  <canvas id="webgl" aria-hidden="true"></canvas>
+  <p class="globe-location" id="globeLocation" aria-hidden="true" hidden></p>
+  <div class="offer-globe-pins" id="offerGlobePins" role="group" aria-label="Travel plan pins" hidden></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+
+  <header class="nav" id="nav">
+    <a href="#home" class="logo" data-scroll><img src="assets/brand.png" alt="YaatriX home" width="2343" height="1123" /></a>
+    <nav class="nav-links" aria-label="Main navigation">
+        <div class="link-tiles"><a href="#places">Destinations</a>
+        <a href="#offers">Tour offers</a>
+        <a href="#services">Services</a>
+        <a href="#reviews">Reviews</a></div></nav>
+    <a href="#booking" class="btn btn-small">Plan a trip</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+        <div class="link-tiles"><a href="#places">Destinations</a>
+        <a href="#offers">Tour offers</a>
+        <a href="#services">Services</a>
+        <a href="#reviews">Reviews</a></div><a href="#booking">Plan a trip</a></nav>
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <p class="eyebrow hero-anim">India & international tours</p>
+        <h1 class="hero-title" id="heroTitle"><span class="line">Find your</span><span class="line"><em>next getaway.</em></span></h1>
+        <p class="hero-sub hero-anim">From long weekends in India to island escapes abroad, find a trip that feels like yours.</p>
+        <div class="hero-actions hero-anim">
+        <a href="#offers" class="btn">Explore tour offers</a>
+        <a href="#booking" class="btn btn-outline">Talk to an expert</a></div>
+      </div>
+      <div class="scroll-hint hero-anim"><span>Explore the page</span><i></i></div>
+    </section>
+
+    <section class="about" id="about"><div class="container about-inner">
+        <div class="about-copy" data-reveal>
+      <p class="eyebrow">About YaatriX</p><h2 class="section-title">Good trips begin with <em>better planning.</em></h2>
+      <p class="lead">YaatriX helps you turn travel ideas into a trip that fits your interests, dates and budget. Explore places with a local perspective, with help planning your itinerary and organising the details.</p>
+      <p class="about-credentials">Award-winning agency · Professional travel team</p>
+      <a href="https://www.yaatrix.com/about" class="btn btn-outline">More about YaatriX</a>
+    </div></div></section>
+    <!-- DESTINATIONS (pinned) -->
+    <section class="destinations" id="destinations">
+      <div class="container dest-inner">
+        <div class="dest-head">
+          <p class="eyebrow"><span class="dot"></span> Explore the globe</p>
+          <h2 class="section-title">Five places <em>to start.</em></h2>
+        </div>
+
+        <div class="dest-cards" id="destCards">
+          <article class="dest-card" data-theme="sunset">
+            <div class="dest-index"><span>01</span> / 05</div>
+            <p class="dest-country">Pattaya &amp; Bangkok</p>
+            <h3>Thailand</h3>
+            <p class="dest-desc">Visit Coral Island, explore Pattaya and Bangkok, and finish with a dinner cruise.</p>
+            <div class="dest-meta"><span>4 days</span><span>★ 4.7</span><span>from <b>₹14,999</b></span></div>
+          </article>
+          <article class="dest-card" data-theme="sakura">
+            <div class="dest-index"><span>02</span> / 05</div>
+            <p class="dest-country">Dubai &amp; Abu Dhabi</p>
+            <h3>Dubai</h3>
+            <p class="dest-desc">Visit the Burj Khalifa, tour Abu Dhabi and head into the dunes for a desert safari.</p>
+            <div class="dest-meta"><span>4 days</span><span>★ 4.6</span><span>from <b>₹24,999</b></span></div>
+          </article>
+          <article class="dest-card" data-theme="jungle">
+            <div class="dest-index"><span>03</span> / 05</div>
+            <p class="dest-country">Kuta &amp; Ubud</p>
+            <h3>Bali</h3>
+            <p class="dest-desc">Explore Ubud’s rice terraces, visit Tanah Lot and take a day trip to Nusa Penida.</p>
+            <div class="dest-meta"><span>5 days</span><span>★ 4.5</span><span>from <b>₹23,999</b></span></div>
+          </article>
+          <article class="dest-card" data-theme="andes">
+            <div class="dest-index"><span>04</span> / 05</div>
+            <p class="dest-country">Singapore City</p>
+            <h3>Singapore</h3>
+            <p class="dest-desc">Ride the Sentosa cable car, visit Gardens by the Bay and spend an evening at Night Safari.</p>
+            <div class="dest-meta"><span>4 days</span><span>★ 4.6</span><span>from <b>₹22,999</b></span></div>
+          </article>
+          <article class="dest-card" data-theme="aurora">
+            <div class="dest-index"><span>05</span> / 05</div>
+            <p class="dest-country">Kuala Lumpur &amp; Genting</p>
+            <h3>Malaysia</h3>
+            <p class="dest-desc">See the Petronas Towers and Batu Caves, then ride the cable car to Genting Highlands.</p>
+            <div class="dest-meta"><span>4 days</span><span>★ 4.4</span><span>from <b>₹19,999</b></span></div>
+          </article>
+        </div>
+
+        <ol class="dest-progress" id="destProgress">
+          <li class="active">Thailand</li>
+          <li>Dubai</li>
+          <li>Bali</li>
+          <li>Singapore</li>
+          <li>Malaysia</li>
+        </ol>
+      </div>
+    </section>
+
+
+    <section class="experiences" id="experiences">
+      <div class="exp-head container"><p class="eyebrow">Popular tours</p><h2 class="section-title">A few <em>traveler favorites.</em></h2></div>
+      <div class="card-carousel mobile-autoplay-carousel" data-visible-slides="1" aria-label="Popular tours">
+      <div class="exp-track carousel-track" id="expTrack">
+        <article class="exp-card"><div class="exp-art"><img src="assets/destinations/thailand.webp" alt="Wat Arun on the Chao Phraya River in Bangkok" width="1536" height="1024" loading="lazy" decoding="async" /></div><div class="exp-body"><span class="tag">3 nights / 4 days</span><h3>Thailand</h3><p>Pattaya &amp; Bangkok</p><b>₹14,999</b><a href="#offer-thailand" class="text-link">View offer</a></div></article>
+        <article class="exp-card"><div class="exp-art"><img src="assets/destinations/dubai.webp" alt="Burj Khalifa and the Downtown Dubai skyline" width="1536" height="1024" loading="lazy" decoding="async" /></div><div class="exp-body"><span class="tag">3 nights / 4 days</span><h3>Dubai</h3><p>Dubai &amp; Abu Dhabi</p><b>₹24,999</b><a href="#offer-dubai" class="text-link">View offer</a></div></article>
+        <article class="exp-card"><div class="exp-art"><img src="assets/destinations/malaysia.webp" alt="Petronas Twin Towers above KLCC Park in Kuala Lumpur" width="1536" height="1024" loading="lazy" decoding="async" /></div><div class="exp-body"><span class="tag">3 nights / 4 days</span><h3>Malaysia</h3><p>Kuala Lumpur &amp; Genting</p><b>₹19,999</b><a href="#offer-malaysia" class="text-link">View offer</a></div></article>
+        <article class="exp-card"><div class="exp-art"><img src="assets/destinations/singapore.webp" alt="Marina Bay Sands and the Merlion across Marina Bay" width="1536" height="1024" loading="lazy" decoding="async" /></div><div class="exp-body"><span class="tag">3 nights / 4 days</span><h3>Singapore</h3><p>Singapore City</p><b>₹22,999</b><a href="#offer-singapore" class="text-link">View offer</a></div></article>
+        <article class="exp-card"><div class="exp-art"><img src="assets/destinations/bali.webp" alt="Tegallalang rice terraces near Ubud, Bali" width="1536" height="1024" loading="lazy" decoding="async" /></div><div class="exp-body"><span class="tag">4 nights / 5 days</span><h3>Bali</h3><p>Kuta &amp; Ubud</p><b>₹23,999</b><a href="#offer-bali" class="text-link">View offer</a></div></article>
+      </div>
+      <div class="carousel-controls" hidden>
+        <button class="btn btn-small btn-outline" type="button" data-carousel-previous aria-controls="expTrack" aria-label="Previous popular tour" title="Previous popular tour"></button>
+        <button class="btn btn-small btn-outline" type="button" data-carousel-next aria-controls="expTrack" aria-label="Next popular tour" title="Next popular tour"></button>
+        <span class="carousel-position" aria-live="off"></span>
+      </div>
+      </div>
+    </section>
+<section class="editorial group-band" id="group-holidays"><div class="container"><p class="eyebrow">Trending group holidays</p><h2 class="section-title">Good trips are <em>better together.</em></h2>
+    <p>Find a group departure in India or choose an international getaway.</p>
+    <div class="button-row">
+        <a href="https://www.yaatrix.com/domestic-tours" class="btn">Domestic holidays</a>
+        <a href="https://www.yaatrix.com/country-group" class="btn btn-outline">International holidays</a></div>
+    <div class="link-tiles">
+        <a href="https://www.yaatrix.com/domestic/north-india">North India</a>
+        <a href="https://www.yaatrix.com/domestic/west-india">West India</a>
+        <a href="https://www.yaatrix.com/domestic/east-india">East India</a>
+        <a href="https://www.yaatrix.com/domestic/south-india">South India</a></div></div></section><section class="editorial paper" id="places"><div class="container"><p class="eyebrow">Popular destinations</p><h2 class="section-title">Where would you <em>go next?</em></h2><div class="place-grid">
+        <a class="place-card" href="https://www.yaatrix.com/bali-indonesia"><img src="assets/destinations/bali.webp" alt="Tegallalang rice terraces near Ubud, Bali" width="1536" height="1024" loading="lazy" decoding="async" /><span>Bali</span></a>
+        <a class="place-card" href="https://www.yaatrix.com/Thailand"><img src="assets/destinations/thailand.webp" alt="Wat Arun on the Chao Phraya River in Bangkok" width="1536" height="1024" loading="lazy" decoding="async" /><span>Thailand</span></a>
+        <a class="place-card" href="https://www.yaatrix.com/vietnam"><img src="assets/destinations/vietnam.webp" alt="A cruise boat among the limestone islands of Ha Long Bay" width="1536" height="1024" loading="lazy" decoding="async" /><span>Vietnam</span></a>
+        <a class="place-card" href="https://www.yaatrix.com/singapore"><img src="assets/destinations/singapore.webp" alt="Marina Bay Sands and the Merlion across Marina Bay" width="1536" height="1024" loading="lazy" decoding="async" /><span>Singapore</span></a>
+        <a class="place-card" href="https://www.yaatrix.com/malaysia"><img src="assets/destinations/malaysia.webp" alt="Petronas Twin Towers above KLCC Park in Kuala Lumpur" width="1536" height="1024" loading="lazy" decoding="async" /><span>Malaysia</span></a>
+        <a class="place-card" href="https://www.yaatrix.com/dubai"><img src="assets/destinations/dubai.webp" alt="Burj Khalifa and the Downtown Dubai skyline" width="1536" height="1024" loading="lazy" decoding="async" /><span>Dubai</span></a>
+        <a class="place-card" href="https://www.yaatrix.com/maldives"><img src="assets/destinations/maldives.webp" alt="An island and turquoise lagoon in the Maldives" width="1536" height="1024" loading="lazy" decoding="async" /><span>Maldives</span></a>
+        <a class="place-card" href="https://www.yaatrix.com/srilanka"><img src="assets/destinations/sri-lanka.webp" alt="Sigiriya Lion Rock above the forest in Sri Lanka" width="1536" height="1024" loading="lazy" decoding="async" /><span>Sri Lanka</span></a>
+        <a class="place-card" href="https://www.yaatrix.com/baku"><img src="assets/destinations/baku.webp" alt="The Flame Towers above Baku and the Caspian waterfront" width="1536" height="1024" loading="lazy" decoding="async" /><span>Baku</span></a></div></div></section><section class="editorial paper" id="trip-styles"><div class="container"><p class="eyebrow">Experiences and specialties</p><h2 class="section-title">Travel on <em>your terms.</em></h2><div class="link-tiles">
+        <a href="https://www.yaatrix.com/destinations/trekking">Trekking</a>
+        <a href="https://www.yaatrix.com/destinations/nature">Nature escapes</a>
+        <a href="https://www.yaatrix.com/destinations/wildlife-safari">Wildlife safaris</a>
+        <a href="https://www.yaatrix.com/destinations/romantic-getaways">Romantic getaways</a>
+        <a href="https://www.yaatrix.com/destinations/cultural-tours">Cultural tours</a>
+        <a href="https://www.yaatrix.com/destinations/river-cruise">River cruises</a>
+        <a href="https://www.yaatrix.com/destinations/desert-safari">Desert safaris</a></div><h3 class="subheading">Specialty tours</h3><div class="link-tiles">
+        <a href="https://www.yaatrix.com/specialities/honeymoon">Honeymoons</a>
+        <a href="https://www.yaatrix.com/specialities/luxury">Luxury holidays</a>
+        <a href="https://www.yaatrix.com/specialities/anniversary">Anniversary trips</a>
+        <a href="https://www.yaatrix.com/specialities/customised">Custom itineraries</a>
+        <a href="https://www.yaatrix.com/specialities/group">Group tours</a>
+        <a href="https://www.yaatrix.com/specialities/adventure">Adventure trips</a></div><h3 class="subheading">Activities</h3><div class="link-tiles">
+        <a href="https://www.yaatrix.com/activity/activity">Browse activities</a>
+        <a href="https://www.yaatrix.com/activity/adventure-&amp;-city-activities">Adventure &amp; city activities</a></div></div></section>
+    <section class="editorial paper" id="services">
+      <div class="container">
+        <p class="eyebrow">Travel services</p>
+        <h2 class="section-title">Take care of <em>the details.</em></h2>
+        <div class="service-directory">
+          <div class="service-group">
+            <h3>Documents and protection</h3>
+            <ul>
+              <li><a href="https://www.yaatrix.com/services/passport-assistance">
+                <span class="service-icon" aria-hidden="true">▤</span>
+                <span><strong>Passport assistance</strong><small>Prepare your passport paperwork.</small></span>
+              </a></li>
+              <li><a href="https://www.yaatrix.com/services/visa-assistance">
+                <span class="service-icon" aria-hidden="true">▧</span>
+                <span><strong>Visa assistance</strong><small>Get help with requirements and applications.</small></span>
+              </a></li>
+              <li><a href="https://www.yaatrix.com/services/travel_insurance">
+                <span class="service-icon" aria-hidden="true">✓</span>
+                <span><strong>Travel insurance</strong><small>Explore cover for your trip.</small></span>
+              </a></li>
+            </ul>
+          </div>
+          <div class="service-group">
+            <h3>Trips and bookings</h3>
+            <ul>
+              <li><a href="https://www.yaatrix.com/services/Domestic-International-Tours">
+                <span class="service-icon" aria-hidden="true">◈</span>
+                <span><strong>Domestic &amp; international tours</strong><small>Find journeys in India and overseas.</small></span>
+              </a></li>
+              <li><a href="https://www.yaatrix.com/services/flight-booking">
+                <span class="service-icon" aria-hidden="true">✈</span>
+                <span><strong>Flight booking</strong><small>Find flights that fit your itinerary.</small></span>
+              </a></li>
+              <li><a href="https://www.yaatrix.com/services/currency-exchange">
+                <span class="service-icon" aria-hidden="true">₹</span>
+                <span><strong>Currency exchange</strong><small>Explore travel currency options.</small></span>
+              </a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="service-help">
+          <h3>Travel expert help</h3>
+          <div class="service-help-links">
+            <a href="https://www.yaatrix.com/instant-advice">Instant tour advice</a>
+            <a href="https://www.yaatrix.com/personalized-itinerary">Personalized itinerary consultation</a>
+            <a href="https://www.yaatrix.com/b2b">B2B / DMC partnerships</a>
+            <a href="https://www.yaatrix.com/country-wise-sim-options">Country-wise SIM options</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="editorial paper" id="why"><div class="container"><p class="eyebrow">Why choose YaatriX</p><h2 class="section-title">Make the most of <em>your time away.</em></h2>
+    <div class="why-layout">
+      <img src="assets/about.jpg" alt="Travel inspiration from YaatriX" class="about-image" loading="lazy" decoding="async" />
+      <div class="why-carousel card-carousel" aria-label="Why choose YaatriX">
+        <div class="why-list carousel-track" id="whySlides">
+          <article><h3>Expert-curated experiences</h3><p>Trips that balance comfort with the culture of each destination.</p></article>
+          <article><h3>Easy planning</h3><p>Get support with the itinerary and practical details.</p></article>
+          <article><h3>All-inclusive options</h3><p>Ask about packages with flights, accommodation, sightseeing and activities.</p></article>
+          <article><h3>Care at every step</h3><p>Work with a team that can help tailor the trip to your preferences.</p></article>
+          <article><h3>Trusted by travelers</h3><p>Read feedback from guests who booked with YaatriX.</p></article>
+          <article><h3>More places to choose from</h3><p>Explore destinations across India and around the world.</p></article>
+        </div>
+        <div class="carousel-controls" hidden>
+          <button class="btn btn-small btn-outline" type="button" data-carousel-previous aria-controls="whySlides" aria-label="Previous slide" title="Previous slide"></button>
+          <button class="btn btn-small btn-outline" type="button" data-carousel-next aria-controls="whySlides" aria-label="Next slide" title="Next slide"></button>
+          <span class="carousel-position" aria-live="off"></span>
+        </div>
+      </div>
+    </div></div></section><section class="editorial paper" id="offers"><div class="container"><p class="eyebrow">Limited-time deals</p><h2 class="section-title">Find a trip <em>within budget.</em></h2>
+      <p class="offer-instruction">Click a globe pin to see its travel location plan.</p>
+      <div class="offer-plan card-carousel mobile-autoplay-carousel" id="offerPlans" data-active-offer="thailand" data-visible-slides="1" aria-label="Limited-time tour deals">
+        <article class="offer-card" id="offer-thailand">
+      <div class="offer-image"><img src="assets/destinations/thailand.webp" alt="Wat Arun on the Chao Phraya River in Bangkok" width="1536" height="1024" loading="lazy" decoding="async" /><span>63% off</span></div>
+      <div class="offer-copy"><p class="offer-meta">3 nights / 4 days <span>★ 4.7 (5.3k)</span></p>
+      <h3>Thailand</h3><p class="subdued">Pattaya &amp; Bangkok</p><p>2 nights in Pattaya and 1 in Bangkok</p>
+      <details open><summary>What’s included</summary><p>Coral Island watersports, Pattaya and Bangkok sightseeing, Gems Gallery, floating market, Alcazar show and a dinner cruise.</p></details>
+      <div class="price"><strong>₹14,999</strong> <small>per person</small><br /><s>₹40,000</s> <small>Save ₹25,001</small></div>
+      <button class="btn btn-small" type="button" data-book="Thailand">Book now</button></div>
+    </article>
+        <article class="offer-card" id="offer-dubai" hidden>
+      <div class="offer-image"><img src="assets/destinations/dubai.webp" alt="Burj Khalifa and the Downtown Dubai skyline" width="1536" height="1024" loading="lazy" decoding="async" /><span>64% off</span></div>
+      <div class="offer-copy"><p class="offer-meta">3 nights / 4 days <span>★ 4.6 (4.9k)</span></p>
+      <h3>Dubai</h3><p class="subdued">Dubai &amp; Abu Dhabi</p><p>3 nights in Dubai with breakfast</p>
+      <details><summary>What’s included</summary><p>Burj Khalifa’s 124th floor, Dubai Mall, aquarium, city tours of Dubai and Abu Dhabi, desert safari with barbecue and a marina dhow cruise.</p></details>
+      <div class="price"><strong>₹24,999</strong> <small>per person</small><br /><s>₹70,000</s> <small>Save ₹45,001</small></div>
+      <button class="btn btn-small" type="button" data-book="Dubai">Book now</button></div>
+    </article>
+        <article class="offer-card" id="offer-malaysia" hidden>
+      <div class="offer-image"><img src="assets/destinations/malaysia.webp" alt="Petronas Twin Towers above KLCC Park in Kuala Lumpur" width="1536" height="1024" loading="lazy" decoding="async" /><span>60% off</span></div>
+      <div class="offer-copy"><p class="offer-meta">3 nights / 4 days <span>★ 4.4 (3.7k)</span></p>
+      <h3>Malaysia</h3><p class="subdued">Kuala Lumpur &amp; Genting</p><p>2 nights in Kuala Lumpur and 1 in Genting</p>
+      <details><summary>What’s included</summary><p>Kuala Lumpur sightseeing, Petronas Towers, KL Tower, Batu Caves, Genting cable car and Central Market.</p></details>
+      <div class="price"><strong>₹19,999</strong> <small>per person</small><br /><s>₹50,000</s> <small>Save ₹30,001</small></div>
+      <button class="btn btn-small" type="button" data-book="Malaysia">Book now</button></div>
+    </article>
+        <article class="offer-card" id="offer-singapore" hidden>
+      <div class="offer-image"><img src="assets/destinations/singapore.webp" alt="Marina Bay Sands and the Merlion across Marina Bay" width="1536" height="1024" loading="lazy" decoding="async" /><span>67% off</span></div>
+      <div class="offer-copy"><p class="offer-meta">3 nights / 4 days <span>★ 4.6 (4.1k)</span></p>
+      <h3>Singapore</h3><p class="subdued">Singapore City</p><p>3 nights in Singapore with breakfast</p>
+      <details><summary>What’s included</summary><p>Half-day city tour, Sentosa cable car, Wings of Time, aquarium, Gardens by the Bay and Night Safari.</p></details>
+      <div class="price"><strong>₹22,999</strong> <small>per person</small><br /><s>₹70,000</s> <small>Save ₹47,001</small></div>
+      <button class="btn btn-small" type="button" data-book="Singapore">Book now</button></div>
+    </article>
+        <article class="offer-card" id="offer-bali" hidden>
+      <div class="offer-image"><img src="assets/destinations/bali.webp" alt="Tegallalang rice terraces near Ubud, Bali" width="1536" height="1024" loading="lazy" decoding="async" /><span>52% off</span></div>
+      <div class="offer-copy"><p class="offer-meta">4 nights / 5 days <span>★ 4.5 (3.4k)</span></p>
+      <h3>Bali</h3><p class="subdued">Kuta &amp; Ubud</p><p>2 nights in Kuta and 2 in Ubud</p>
+      <details><summary>What’s included</summary><p>Kuta Beach, Tanah Lot, Ubud Monkey Forest, rice terraces, Nusa Penida and a private cab throughout.</p></details>
+      <div class="price"><strong>₹23,999</strong> <small>per person</small><br /><s>₹50,000</s> <small>Save ₹26,001</small></div>
+      <button class="btn btn-small" type="button" data-book="Bali">Book now</button></div>
+    </article>
+        <article class="offer-card" id="offer-sri-lanka" hidden>
+      <div class="offer-image"><img src="assets/destinations/sri-lanka.webp" alt="Sigiriya Lion Rock above the forest in Sri Lanka" width="1536" height="1024" loading="lazy" decoding="async" /><span>57% off</span></div>
+      <div class="offer-copy"><p class="offer-meta">4 nights / 5 days <span>★ 4.4 (2.8k)</span></p>
+      <h3>Sri Lanka</h3><p class="subdued">Colombo, Kandy &amp; Bentota</p><p>1 night in Colombo, 2 in Kandy and 1 in Bentota</p>
+      <details><summary>What’s included</summary><p>Colombo sightseeing, Temple of the Tooth, Bentota Beach, a turtle hatchery, Madu River safari and breakfast.</p></details>
+      <div class="price"><strong>₹21,499</strong> <small>per person</small><br /><s>₹50,000</s> <small>Save ₹28,501</small></div>
+      <button class="btn btn-small" type="button" data-book="Sri Lanka">Book now</button></div>
+    </article>
+        <article class="offer-card" id="offer-vietnam" hidden>
+      <div class="offer-image"><img src="assets/destinations/vietnam.webp" alt="A cruise boat among the limestone islands of Ha Long Bay" width="1536" height="1024" loading="lazy" decoding="async" /><span>48% off</span></div>
+      <div class="offer-copy"><p class="offer-meta">4 nights / 5 days <span>★ 4.7 (3.2k)</span></p>
+      <h3>Vietnam</h3><p class="subdued">Hanoi &amp; Ha Long Bay</p><p>2 nights in Hanoi, 1 on the bay and 1 back in Hanoi</p>
+      <details><summary>What’s included</summary><p>Hanoi sightseeing, a Ha Long Bay cruise with meals, Surprise Cave, Ti Top Island and airport transfers.</p></details>
+      <div class="price"><strong>₹25,999</strong> <small>per person</small><br /><s>₹50,000</s> <small>Save ₹24,001</small></div>
+      <button class="btn btn-small" type="button" data-book="Vietnam">Book now</button></div>
+    </article>
+        <article class="offer-card" id="offer-cambodia" hidden>
+      <div class="offer-image"><img src="assets/destinations/cambodia.webp" alt="Angkor Wat reflected in its reflecting pool at sunrise" width="1536" height="1024" loading="lazy" decoding="async" /><span>62% off</span></div>
+      <div class="offer-copy"><p class="offer-meta">3 nights / 4 days <span>★ 4.6 (2.5k)</span></p>
+      <h3>Cambodia</h3><p class="subdued">Siem Reap</p><p>3 nights in Siem Reap with breakfast</p>
+      <details><summary>What’s included</summary><p>Angkor Wat at sunrise, Bayon, Ta Prohm, a floating village boat ride and a local market.</p></details>
+      <div class="price"><strong>₹18,999</strong> <small>per person</small><br /><s>₹50,000</s> <small>Save ₹31,001</small></div>
+      <button class="btn btn-small" type="button" data-book="Cambodia">Book now</button></div>
+    </article>
+        <article class="offer-card" id="offer-nepal" hidden>
+      <div class="offer-image"><img src="assets/destinations/nepal.webp" alt="The Annapurna mountains above Phewa Lake in Pokhara" width="1536" height="1024" loading="lazy" decoding="async" /><span>66% off</span></div>
+      <div class="offer-copy"><p class="offer-meta">4 nights / 5 days <span>★ 4.5 (3.1k)</span></p>
+      <h3>Nepal</h3><p class="subdued">Kathmandu &amp; Pokhara</p><p>2 nights each in Kathmandu and Pokhara</p>
+      <details><summary>What’s included</summary><p>Pashupatinath, Boudhanath, Sarangkot at sunrise, Pokhara Lakeside, Gupteshwar Cave and transfers.</p></details>
+      <div class="price"><strong>₹16,999</strong> <small>per person</small><br /><s>₹50,000</s> <small>Save ₹33,001</small></div>
+      <button class="btn btn-small" type="button" data-book="Nepal">Book now</button></div>
+    </article>
+        <div class="carousel-controls" hidden>
+          <button class="btn btn-small btn-outline" type="button" data-carousel-previous aria-controls="offerPlans" aria-label="Previous tour deal" title="Previous tour deal"></button>
+          <button class="btn btn-small btn-outline" type="button" data-carousel-next aria-controls="offerPlans" aria-label="Next tour deal" title="Next tour deal"></button>
+          <span class="carousel-position" aria-live="off"></span>
+        </div>
+      </div></div></section><section class="editorial group-band" id="legacy"><div class="container"><p class="eyebrow">YaatriX in numbers</p><h2 class="section-title">Years of helping <em>people travel.</em></h2><dl class="metric-grid">
+        <div class="metric-featured"><dt>Happy guests</dt><dd>20k+</dd></div>
+        <div><dt>Years of experience</dt><dd>12+</dd></div>
+        <div><dt>Tours completed</dt><dd>5,000+</dd></div>
+        <div><dt>Tour destinations</dt><dd>3,000+</dd></div>
+        <div><dt>Tour leaders</dt><dd>400+</dd></div></dl></div></section><section class="editorial paper" id="reviews">
+      <div class="container">
+        <p class="eyebrow">Customer reviews</p>
+        <h2 class="section-title">What <em>travelers say.</em></h2>
+        <div class="review-summary">
+          <p class="review-score"><strong>4.8</strong> <span>/ 5</span></p>
+          <p class="review-count">1,000+ customers</p>
+        </div>
+        <div class="card-carousel review-carousel" data-visible-slides="2" aria-label="Traveler reviews">
+          <div class="review-wall carousel-track" id="reviewSlides">
+            <article class="review-card">
+            <p>Praised the organisation of her Dubai trip.</p>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">PS</span>
+              <div><h3>Priya Sharma</h3><small>Mumbai, India</small></div>
+            </div>
+          </article>
+            <article class="review-card">
+            <p>Enjoyed a honeymoon in the Maldives.</p>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">R</span>
+              <div><h3>Rajesh</h3><small>Ahmedabad, India</small></div>
+            </div>
+          </article>
+            <article class="review-card">
+            <p>Said his children loved the family trip to Switzerland.</p>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">VS</span>
+              <div><h3>Vikram Singh</h3><small>Delhi, India</small></div>
+            </div>
+          </article>
+            <article class="review-card">
+            <p>Described her Bali trip as memorable.</p>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">MR</span>
+              <div><h3>Meera Reddy</h3><small>Bengaluru, India</small></div>
+            </div>
+          </article>
+            <article class="review-card">
+            <p>Liked the service and the price of his Dubai package.</p>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">AG</span>
+              <div><h3>Aman Gupta</h3><small>Jaipur, India</small></div>
+            </div>
+          </article>
+            <article class="review-card">
+            <p>Found planning her Thailand trip easy.</p>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">NV</span>
+              <div><h3>Neha Verma</h3><small>Pune, India</small></div>
+            </div>
+          </article>
+            <article class="review-card">
+            <p>Had a positive experience with the service.</p>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">HM</span>
+              <div><h3>Harshit Malhotra</h3><small>Chandigarh, India</small></div>
+            </div>
+          </article>
+            <article class="review-card">
+            <p>Enjoyed a honeymoon package in Fiji.</p>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">SM</span>
+              <div><h3>Sakshi Mehta</h3><small>Surat, India</small></div>
+            </div>
+          </article>
+            <article class="review-card">
+            <p>Appreciated quick booking and helpful support.</p>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">AD</span>
+              <div><h3>Aditya Desai</h3><small>Goa, India</small></div>
+            </div>
+          </article>
+            <article class="review-card">
+            <p>Picked a Dubai desert safari as her highlight.</p>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">AR</span>
+              <div><h3>Ananya Rai</h3><small>Lucknow, India</small></div>
+            </div>
+          </article>
+            <article class="review-card">
+            <p>Said his Europe trip went smoothly.</p>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">RS</span>
+              <div><h3>Raghav Sinha</h3><small>Kolkata, India</small></div>
+            </div>
+          </article>
+            <article class="review-card">
+            <p>Recommended YaatriX for family tours.</p>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">DN</span>
+              <div><h3>Divya Nair</h3><small>Kochi, India</small></div>
+            </div>
+          </article>
+            <article class="review-card">
+            <p>Liked the offers and support.</p>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">SK</span>
+              <div><h3>Sachin Kumar</h3><small>Patna, India</small></div>
+            </div>
+          </article>
+            <article class="review-card">
+            <p>Praised the help with her Dubai visa.</p>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">PB</span>
+              <div><h3>Pooja Bajaj</h3><small>Indore, India</small></div>
+            </div>
+          </article>
+            <article class="review-card">
+            <p>Had a positive experience with customer support.</p>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">YS</span>
+              <div><h3>Yash Sharma</h3><small>Hyderabad, India</small></div>
+            </div>
+          </article>
+          </div>
+          <div class="carousel-controls" hidden>
+            <button class="btn btn-small btn-outline" type="button" data-carousel-previous aria-controls="reviewSlides" aria-label="Previous review" title="Previous review"></button>
+            <button class="btn btn-small btn-outline" type="button" data-carousel-next aria-controls="reviewSlides" aria-label="Next review" title="Next review"></button>
+            <span class="carousel-position" aria-live="off" style="display: none;"></span>
+          </div>
+        </div>
+      </div>
+    </section><section class="editorial paper" id="partners"><div class="container"><p class="eyebrow">Certifications and partners</p><h2 class="section-title">Travel <em>credentials.</em></h2><div class="partner-row"><p><strong>IRCTC</strong><br />Partner</p><p><strong>Ministry of Tourism</strong><br />Approved</p></div></div></section>
+    <section class="cta" id="contact"><div class="container cta-inner" id="booking">
+      <p class="eyebrow">Plan your trip</p><h2 class="cta-title">Let’s talk <em>travel.</em></h2>
+      <p class="lead">Tell the YaatriX team what you have in mind. Your inquiry opens in your email app.</p>
+      <form id="bookingForm" class="booking-form">
+        <label>Full name<input name="fullName" autocomplete="name" required /></label>
+        <label>Mobile number<input name="phone" type="tel" autocomplete="tel" required /></label>
+        <label>Email address<input name="email" type="email" autocomplete="email" required /></label>
+        <label>Travel details<textarea name="details" rows="3" required></textarea></label>
+        <button type="submit" class="btn">Open email inquiry</button>
+      </form>
+      <div class="cta-actions">
+        <a href="tel:+917665549999">+91 76655 49999</a>
+        <a href="mailto:info@yaatrix.com">info@yaatrix.com</a>
+        <a href="https://www.yaatrix.com/contact">Online contact form</a></div>
+    </div></section>
+
+    <footer class="footer"><div class="container">
+      <div class="footer-grid">
+        <div>
+        <a class="footer-logo" href="#home"><img src="assets/brand.png" alt="YaatriX" width="120" decoding="async" /></a><p>Travel planning and booking assistance</p><a href="tel:+917665549999">+91 76655 49999</a><br /><a href="mailto:info@yaatrix.com">info@yaatrix.com</a></div>
+        <div><h2>International tours</h2><a href="https://www.yaatrix.com/bali-indonesia">Bali</a>
+        <a href="https://www.yaatrix.com/dubai">Dubai</a>
+        <a href="https://www.yaatrix.com/singapore">Singapore</a>
+        <a href="https://www.yaatrix.com/maldives">Maldives</a>
+        <a href="https://www.yaatrix.com/malaysia">Malaysia</a>
+        <a href="https://www.yaatrix.com/vietnam">Vietnam</a>
+        <a href="https://www.yaatrix.com/baku">Baku</a>
+        <a href="https://www.yaatrix.com/srilanka">Sri Lanka</a>
+        <a href="https://www.yaatrix.com/Thailand">Thailand</a>
+        <a href="https://www.yaatrix.com/cambodia">Cambodia</a></div>
+        <div><h2>Domestic tours</h2><a href="https://www.yaatrix.com/domestic/north-india">North India</a>
+        <a href="https://www.yaatrix.com/domestic/west-india">West India</a>
+        <a href="https://www.yaatrix.com/domestic/east-india">East India</a>
+        <a href="https://www.yaatrix.com/domestic/south-india">South India</a></div>
+        <div><h2>Newsletter</h2><p>Get YaatriX travel updates.</p><a href="https://www.yaatrix.com/#:~:text=Get%20every%20travel%20news%20update" class="btn btn-small">Subscribe on YaatriX</a></div>
+      </div>
+      <div class="footer-extras">
+        <div><h2>Follow YaatriX</h2><a href="https://www.facebook.com/share/1BLVZ82TRU/">Facebook</a> · <a href="https://www.instagram.com/yaatrix_/">Instagram</a></div>
+        <div><h2>Payment options</h2><p>UPI, Visa, Mastercard, RuPay and American Express. Payments via Razorpay and CCAvenue.</p></div>
+        <div><h2>YaatriX app</h2><p>Android and iOS badges are listed on the <a href="https://www.yaatrix.com/#:~:text=Download%20Our%20App">YaatriX homepage</a>.</p></div>
+      </div>
+      <details class="legal"><summary>Travel information and disclaimer</summary><p>YaatriX helps with travel planning and coordinates bookings through third-party providers. Prices, inclusions, offers and processing times depend on availability and may change. The relevant provider or government authority sets the booking, approval and service terms.</p></details>
+      <div class="footer-bottom"><nav aria-label="Company links">
+        <div class="link-tiles"><a href="https://www.yaatrix.com/privacy-policies">Privacy policy</a>
+        <a href="https://www.yaatrix.com/terms-conditions">Terms &amp; conditions</a>
+        <a href="https://www.yaatrix.com/about">About</a>
+        <a href="https://www.yaatrix.com/b2b">B2B partners</a>
+        <a href="https://www.yaatrix.com/contact">Contact</a></div></nav><p>© Yaatrix Travel Tech Luxury Pvt. Ltd.</p></div>
+    </div></footer>
+  </main>
+  <script src="travel.js" defer></script>
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+  </script>
+  <script>
+    // Safety net: never leave visitors stuck on the loader if a script fails to load.
+    setTimeout(function () {
+      var l = document.getElementById('loader');
+      if (l && window.__nomadiaReady !== true) {
+        console.error('Nomadia: 3D scene failed to start - check your internet connection (CDN scripts).');
+        l.remove();
+        document.body.classList.remove('loading');
+        document.querySelectorAll('.hero-anim,.nav,.hero-title .word').forEach(function (e) { e.style.opacity = 1; e.style.visibility = 'visible'; e.style.transform = 'none'; });
+      }
+    }, 8000);
+  </script>
+  <script type="module">
+import * as THREE from 'three';
+
+/* =========================================================
+   Nomadia — 3D travel landing page
+   Three.js (low-poly planet, airplane, clouds, pins)
+   GSAP + ScrollTrigger (scroll choreography) + Lenis (smooth scroll)
+   ========================================================= */
+
+gsap.registerPlugin(ScrollTrigger);
+window.__nomadiaReady = 'starting';
+
+// always start the journey from the top (scroll-driven scene relies on it)
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.scrollTo(0, 0);
+
+const TAU = Math.PI * 2;
+const D2R = Math.PI / 180;
+const R = 2; // planet radius
+
+/* ---------------------------------------------------------
+   Renderer / scene / camera
+--------------------------------------------------------- */
+const canvas = document.getElementById('webgl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 200);
+camera.position.set(0, 0, 8);
+
+scene.add(new THREE.HemisphereLight(0xc4d6ff, 0x24123a, 0.9));
+const sunLight = new THREE.DirectionalLight(0xffe2ef, 2.8);
+sunLight.position.set(-5, 4, 6);
+scene.add(sunLight);
+const rimLight = new THREE.DirectionalLight(0x6fa8ff, 1.6);
+rimLight.position.set(6, -1, -5);
+scene.add(rimLight);
+
+/* ---------------------------------------------------------
+   Noise (value-noise fbm) used to sculpt continents
+--------------------------------------------------------- */
+function hash(x, y, z) {
+  let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(z, 1274126177);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  h ^= h >>> 16;
+  return ((h >>> 0) / 4294967295) * 2 - 1;
+}
+const fade = (t) => t * t * (3 - 2 * t);
+const lerp = (a, b, t) => a + (b - a) * t;
+function noise3(x, y, z) {
+  const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
+  const xf = fade(x - xi), yf = fade(y - yi), zf = fade(z - zi);
+  const c = (dx, dy, dz) => hash(xi + dx, yi + dy, zi + dz);
+  return lerp(
+    lerp(lerp(c(0, 0, 0), c(1, 0, 0), xf), lerp(c(0, 1, 0), c(1, 1, 0), xf), yf),
+    lerp(lerp(c(0, 0, 1), c(1, 0, 1), xf), lerp(c(0, 1, 1), c(1, 1, 1), xf), yf),
+    zf
+  );
+}
+function fbm(x, y, z) {
+  let sum = 0, amp = 0.55, freq = 1;
+  for (let i = 0; i < 5; i++) {
+    sum += amp * noise3(x * freq, y * freq, z * freq);
+    freq *= 2.05;
+    amp *= 0.5;
+  }
+  return sum;
+}
+
+/* ---------------------------------------------------------
+   Destinations (real lat / lon)
+--------------------------------------------------------- */
+const DESTS = [
+  { name: 'Thailand', lat: 13.76, lon: 100.50, offer: 'thailand' },
+  { name: 'Dubai', lat: 25.20, lon: 55.27, offer: 'dubai' },
+  { name: 'Bali', lat: -8.34, lon: 115.09, offer: 'bali' },
+  { name: 'Singapore', lat: 1.35, lon: 103.82, offer: 'singapore' },
+  { name: 'Malaysia', lat: 3.14, lon: 101.69, offer: 'malaysia' },
+];
+function latLonDir(lat, lon) {
+  const phi = (90 - lat) * D2R;
+  const theta = (lon + 180) * D2R;
+  return new THREE.Vector3(
+    -Math.sin(phi) * Math.cos(theta),
+    Math.cos(phi),
+    Math.sin(phi) * Math.sin(theta)
+  );
+}
+const LOCATIONS = [
+  ...DESTS,
+  { name: 'New Delhi', lat: 28.61, lon: 77.21 },
+  { name: 'Maldives', lat: 4.18, lon: 73.51 },
+  { name: 'Nepal', lat: 27.72, lon: 85.32, offer: 'nepal' },
+  { name: 'Hindaun, India', lat: 26.74, lon: 77.04 },
+  { name: 'Sri Lanka', lat: 6.93, lon: 79.86, offer: 'sri-lanka' },
+  { name: 'Ha Long Bay', lat: 20.91, lon: 107.10, offer: 'vietnam' },
+  { name: 'Cambodia', lat: 13.36, lon: 103.86, offer: 'cambodia' },
+  { name: 'Mumbai', lat: 19.08, lon: 72.88 },
+  { name: 'Baku', lat: 40.41, lon: 49.87 },
+];
+LOCATIONS.forEach((d) => (d.dir = latLonDir(d.lat, d.lon)));
+
+const SEA = 0.02;
+const LAND_HEIGHT = 0.22;
+function elevation(dir) {
+  let e = fbm(dir.x * 1.45 + 11.3, dir.y * 1.45 + 3.7, dir.z * 1.45 - 7.1);
+  // guarantee land under every destination pin
+  for (const d of DESTS) {
+    const g = Math.exp(-dir.distanceToSquared(d.dir) / 0.03);
+    e = Math.max(e + 0.15 * g, SEA - 0.05 + 0.18 * g); // at least a grassy island
+  }
+  return e;
+}
+const surfaceRadius = (e) => R * (1 + Math.max(0, e - SEA) * LAND_HEIGHT);
+
+/* ---------------------------------------------------------
+   Scene graph
+   world  -> position/scale driven by scroll
+     globe -> rotation driven by scroll (planet, pins, trees, clouds)
+     plane / trail / atmosphere (don't rotate with globe)
+--------------------------------------------------------- */
+const world = new THREE.Group();
+const globe = new THREE.Group();
+world.add(globe);
+scene.add(world);
+
+/* ---------- Planet ---------- */
+const PALETTE = {
+  deep: new THREE.Color('#30267c'),
+  ocean: new THREE.Color('#21528b'),
+  shallow: new THREE.Color('#209692'),
+  sand: new THREE.Color('#f1d59b'),
+  grass: new THREE.Color('#55b5a1'),
+  forest: new THREE.Color('#19786c'),
+  rock: new THREE.Color('#8f7c69'),
+  snow: new THREE.Color('#f5f7fc'),
+  ice: new THREE.Color('#e3f3ff'),
+};
+function landColor(e, y) {
+  if (Math.abs(y) > 0.94) return PALETTE.ice;
+  const d = e - SEA;
+  if (d < -0.2) return PALETTE.deep;
+  if (d < -0.07) return PALETTE.ocean;
+  if (d < 0) return PALETTE.shallow;
+  if (d < 0.035) return PALETTE.sand;
+  if (d < 0.13) return PALETTE.grass;
+  if (d < 0.28) return PALETTE.forest;
+  if (d < 0.42) return PALETTE.rock;
+  return PALETTE.snow;
+}
+
+function buildPlanet() {
+  const geo = new THREE.IcosahedronGeometry(R, 22); // non-indexed => faceted look
+  const pos = geo.attributes.position;
+  const elev = new Float32Array(pos.count);
+  const v = new THREE.Vector3();
+
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i).normalize();
+    const e = elevation(v);
+    elev[i] = e;
+    const r = surfaceRadius(e);
+    pos.setXYZ(i, v.x * r, v.y * r, v.z * r);
+  }
+
+  const colors = new Float32Array(pos.count * 3);
+  const col = new THREE.Color();
+  for (let f = 0; f < pos.count; f += 3) {
+    const e = (elev[f] + elev[f + 1] + elev[f + 2]) / 3;
+    const y = (pos.getY(f) + pos.getY(f + 1) + pos.getY(f + 2)) / 3 / R;
+    col.copy(landColor(e, y));
+    col.offsetHSL(0, 0, (Math.random() - 0.5) * 0.04);
+    for (let k = 0; k < 3; k++) col.toArray(colors, (f + k) * 3);
+  }
+  geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  geo.computeVertexNormals();
+
+  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.82, metalness: 0.02 });
+  return new THREE.Mesh(geo, mat);
+}
+globe.add(buildPlanet());
+
+/* ---------- Trees (instanced) ---------- */
+function buildTrees() {
+  const geo = new THREE.ConeGeometry(0.03, 0.1, 5);
+  geo.translate(0, 0.05, 0);
+  const mat = new THREE.MeshStandardMaterial({ flatShading: true, roughness: 0.9 });
+  const max = 320;
+  const mesh = new THREE.InstancedMesh(geo, mat, max);
+  const up = new THREE.Vector3(0, 1, 0);
+  const dir = new THREE.Vector3();
+  const m = new THREE.Matrix4();
+  const q = new THREE.Quaternion();
+  const s = new THREE.Vector3();
+  const c = new THREE.Color();
+  let count = 0;
+  for (let tries = 0; tries < 6000 && count < max; tries++) {
+    dir.set(Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random() * 2 - 1).normalize();
+    const e = elevation(dir);
+    const d = e - SEA;
+    if (d < 0.05 || d > 0.26 || Math.abs(dir.y) > 0.85) continue;
+    q.setFromUnitVectors(up, dir);
+    s.setScalar(0.7 + Math.random() * 0.7);
+    m.compose(dir.clone().multiplyScalar(surfaceRadius(e) - 0.012), q, s);
+    mesh.setMatrixAt(count, m);
+    c.setHSL(0.28 + Math.random() * 0.08, 0.5, 0.22 + Math.random() * 0.12);
+    mesh.setColorAt(count, c);
+    count++;
+  }
+  mesh.count = count;
+  return mesh;
+}
+globe.add(buildTrees());
+
+/* ---------- Destination pins ---------- */
+const pins = [];
+function buildPins() {
+  const up = new THREE.Vector3(0, 1, 0);
+  const stemGeo = new THREE.CylinderGeometry(0.007, 0.007, 0.24, 6);
+  stemGeo.translate(0, 0.12, 0);
+  const headGeo = new THREE.SphereGeometry(0.045, 16, 12);
+  const ringGeo = new THREE.RingGeometry(0.05, 0.068, 40);
+  ringGeo.rotateX(-Math.PI / 2);
+
+  LOCATIONS.forEach((d, index) => {
+    const g = new THREE.Group();
+    const stem = new THREE.Mesh(stemGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 }));
+    const head = new THREE.Mesh(headGeo, new THREE.MeshBasicMaterial({ color: 0xdf2356 }));
+    head.position.y = 0.26;
+    const ring = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: 0xff8abb, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+    ring.position.y = 0.005;
+    g.add(stem, head, ring);
+    g.position.copy(d.dir).multiplyScalar(surfaceRadius(elevation(d.dir)));
+    g.quaternion.setFromUnitVectors(up, d.dir);
+    g.userData = { head, ring, active: 0 };
+    g.visible = index < DESTS.length;
+    globe.add(g);
+    pins.push(g);
+  });
+}
+buildPins();
+
+/* ---------- Clouds ---------- */
+const clouds = new THREE.Group();
+globe.add(clouds);
+(function buildClouds() {
+  const geo = new THREE.IcosahedronGeometry(1, 0);
+  const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x8090b0, emissiveIntensity: 0.35, flatShading: true, roughness: 1, transparent: true, opacity: 0.95 });
+  const up = new THREE.Vector3(0, 1, 0);
+  for (let i = 0; i < 22; i++) {
+    const cluster = new THREE.Group();
+    const puffs = 3 + Math.floor(Math.random() * 3);
+    for (let p = 0; p < puffs; p++) {
+      const puff = new THREE.Mesh(geo, mat);
+      const sc = 0.035 + Math.random() * 0.045;
+      puff.scale.set(sc * 1.3, sc, sc);
+      puff.position.set((p - puffs / 2) * 0.055, Math.random() * 0.03, (Math.random() - 0.5) * 0.08);
+      puff.rotation.set(Math.random() * TAU, Math.random() * TAU, 0);
+      cluster.add(puff);
+    }
+    const dir = new THREE.Vector3(Math.random() * 2 - 1, (Math.random() * 2 - 1) * 0.8, Math.random() * 2 - 1).normalize();
+    cluster.position.copy(dir).multiplyScalar(R * 1.16);
+    cluster.quaternion.setFromUnitVectors(up, dir);
+    cluster.rotateY(Math.random() * TAU);
+    clouds.add(cluster);
+  }
+})();
+
+/* ---------- Atmosphere glow ---------- */
+const atmosphere = new THREE.Mesh(
+  new THREE.SphereGeometry(R * 1.22, 64, 64),
+  new THREE.ShaderMaterial({
+    uniforms: { uColor: { value: new THREE.Color('#5aa8ff') } },
+    vertexShader: /* glsl */ `
+      varying vec3 vNormal; varying vec3 vPos;
+      void main() {
+        vNormal = normalize(normalMatrix * normal);
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vPos = mv.xyz;
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uColor; varying vec3 vNormal; varying vec3 vPos;
+      void main() {
+        float d = dot(normalize(-vPos), vNormal);
+        float glow = pow(smoothstep(0.0, 0.62, -d), 2.4);
+        gl_FragColor = vec4(uColor * 1.4, glow * 0.85);
+      }`,
+    side: THREE.BackSide,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  })
+);
+world.add(atmosphere);
+
+const rim = new THREE.Mesh(
+  new THREE.SphereGeometry(R * 1.035, 64, 64),
+  new THREE.ShaderMaterial({
+    vertexShader: atmosphere.material.vertexShader,
+    fragmentShader: /* glsl */ `
+      varying vec3 vNormal; varying vec3 vPos;
+      void main() {
+        float f = pow(1.0 - max(dot(normalize(-vPos), vNormal), 0.0), 3.0);
+        gl_FragColor = vec4(vec3(0.55, 0.78, 1.0), f * 0.7);
+      }`,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  })
+);
+world.add(rim);
+
+/* ---------- Stars ---------- */
+function dotTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d');
+  const grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grd.addColorStop(0, 'rgba(255,255,255,1)');
+  grd.addColorStop(0.35, 'rgba(255,255,255,0.6)');
+  grd.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = grd;
+  g.fillRect(0, 0, 64, 64);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+const stars = (() => {
+  const n = 2200;
+  const positions = new Float32Array(n * 3);
+  const colors = new Float32Array(n * 3);
+  const c = new THREE.Color();
+  for (let i = 0; i < n; i++) {
+    const v = new THREE.Vector3().randomDirection().multiplyScalar(25 + Math.random() * 45);
+    v.toArray(positions, i * 3);
+    c.setHSL(Math.random() < 0.2 ? 0.08 : 0.6, 0.6, 0.75 + Math.random() * 0.25);
+    c.toArray(colors, i * 3);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  const mat = new THREE.PointsMaterial({ size: 0.22, map: dotTexture(), vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+  const pts = new THREE.Points(geo, mat);
+  scene.add(pts);
+  return pts;
+})();
+
+/* ---------- Airplane (built from primitives) ---------- */
+function buildPlane() {
+  const g = new THREE.Group();
+  const white = new THREE.MeshStandardMaterial({ color: 0xf7f7fb, roughness: 0.35, metalness: 0.1, flatShading: true });
+  const accent = new THREE.MeshStandardMaterial({ color: 0xdf2356, roughness: 0.5, flatShading: true });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x1b2552, roughness: 0.25, metalness: 0.6 });
+
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.13, 1.4, 12), white);
+  body.rotation.x = Math.PI / 2;
+  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), white);
+  nose.scale.z = 1.5;
+  nose.position.z = 0.7;
+  const cockpit = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), dark);
+  cockpit.scale.set(1.2, 0.6, 1.4);
+  cockpit.position.set(0, 0.08, 0.78);
+  const tail = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.5, 12), white);
+  tail.rotation.x = -Math.PI / 2;
+  tail.position.z = -0.95;
+
+  const wingGeo = new THREE.BoxGeometry(1, 0.04, 0.34);
+  const wingR = new THREE.Mesh(wingGeo, white);
+  wingR.position.set(0.5, -0.05, -0.02);
+  wingR.rotation.y = 0.32;
+  const wingL = wingR.clone();
+  wingL.position.x = -0.5;
+  wingL.rotation.y = -0.32;
+  const tipGeo = new THREE.BoxGeometry(0.06, 0.12, 0.2);
+  const tipR = new THREE.Mesh(tipGeo, accent);
+  tipR.position.set(0.98, 0.0, -0.2);
+  const tipL = tipR.clone();
+  tipL.position.x = -0.98;
+
+  const stabGeo = new THREE.BoxGeometry(0.72, 0.03, 0.18);
+  const stab = new THREE.Mesh(stabGeo, white);
+  stab.position.set(0, 0.02, -1.0);
+  const fin = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.36, 0.28), accent);
+  fin.position.set(0, 0.22, -1.0);
+  fin.rotation.x = -0.35;
+
+  const engGeo = new THREE.CylinderGeometry(0.075, 0.065, 0.3, 12);
+  const engR = new THREE.Mesh(engGeo, dark);
+  engR.rotation.x = Math.PI / 2;
+  engR.position.set(0.42, -0.14, 0.1);
+  const engL = engR.clone();
+  engL.position.x = -0.42;
+
+  const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.163, 0.155, 0.12, 12), accent);
+  stripe.rotation.x = Math.PI / 2;
+  stripe.position.z = 0.25;
+
+  g.add(body, nose, cockpit, tail, wingR, wingL, tipR, tipL, stab, fin, engR, engL, stripe);
+  g.scale.setScalar(0.13);
+  return g;
+}
+const plane = buildPlane();
+world.add(plane);
+
+// contrail
+const TRAIL = 90;
+const trailPos = new Float32Array(TRAIL * 3);
+const trailCol = new Float32Array(TRAIL * 3);
+for (let i = 0; i < TRAIL; i++) {
+  const f = Math.pow(1 - i / (TRAIL - 1), 1.6) * 0.9;
+  trailCol.set([f, f * 0.95, f * 0.9], i * 3);
+}
+const trailGeo = new THREE.BufferGeometry();
+trailGeo.setAttribute('position', new THREE.BufferAttribute(trailPos, 3));
+trailGeo.setAttribute('color', new THREE.BufferAttribute(trailCol, 3));
+const trail = new THREE.Line(
+  trailGeo,
+  new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })
+);
+trail.frustumCulled = false;
+world.add(trail);
+
+// orbit basis (tilted great circle)
+const orbitN = new THREE.Vector3(0.35, 1, 0.2).normalize();
+const orbitU = new THREE.Vector3().crossVectors(orbitN, new THREE.Vector3(0, 0, 1)).normalize();
+const orbitV = new THREE.Vector3().crossVectors(orbitN, orbitU).normalize();
+
+/* ---------------------------------------------------------
+   Scroll-driven state + keyframes
+--------------------------------------------------------- */
+// rotation that brings a destination to face the camera
+// small yaw offset so the pin faces the camera even though the globe sits off-centre
+const DEST_YAW = -0.42;
+const facingLocation = (location, yaw = DEST_YAW) => ({
+  rotY: -Math.atan2(location.dir.x, location.dir.z) + yaw,
+  rotX: location.lat * D2R * 0.85,
+});
+const destRot = DESTS.map((location) => facingLocation(location));
+// unwrap so consecutive tweens take the short way round
+const unwrap = (prev, next) => next + TAU * Math.round((prev - next) / TAU);
+
+const K = {};
+K.hero = { x: 2.45, y: -0.05, mx: 0, my: -2.25, rotX: 0.38, rotY: 0, lock: 0, dock: 0, lift: 0, footer: 0 };
+K.about = { ...K.hero, x: -2.6, y: 0, my: 1.85, rotX: 0.15, rotY: 1.4 };
+let prevY = K.about.rotY;
+K.dests = destRot.map((r) => {
+  prevY = unwrap(prevY, r.rotY);
+  return { ...K.hero, x: 2.35, y: -0.15, my: 1.55, rotX: r.rotX, rotY: prevY, lock: 1 };
+});
+const lastDest = K.dests[K.dests.length - 1];
+K.featured = { ...K.hero, x: 2.15, y: 1.6, mx: 0.65, my: 1.8, ...facingLocation(DESTS[0]) };
+K.featured.rotY = unwrap(lastDest.rotY, K.featured.rotY);
+
+// Each scroll segment animates its own proxy object; the render loop reads the
+// proxy of whichever segment the scroll position is currently in. This keeps
+// segments from overwriting each other when ScrollTrigger refreshes.
+const S = { ...K.hero }; // current camera/globe pose (resolved every frame)
+const INTRO = { intro: 0.001, introRot: -2.4 };
+const segments = [];
+const sectionScenes = [];
+let focusedScene = null;
+const globeLocation = document.getElementById('globeLocation');
+const footer = document.querySelector('.footer');
+const offersSection = document.getElementById('offers');
+const offerPlansElement = document.getElementById('offerPlans');
+const offerGlobePins = document.getElementById('offerGlobePins');
+const selectablePins = LOCATIONS.flatMap((location, index) => {
+  if (!location.offer) return [];
+  const button = document.createElement('button');
+  const label = document.getElementById(`offer-${location.offer}`).querySelector('h3').textContent;
+  button.className = 'offer-globe-pin';
+  button.type = 'button';
+  button.dataset.offer = location.offer;
+  button.dataset.label = label;
+  button.setAttribute('aria-label', `Show the ${label} travel plan`);
+  button.setAttribute('aria-controls', 'offerPlans');
+  button.setAttribute('aria-pressed', 'false');
+  button.hidden = true;
+  offerGlobePins.append(button);
+  return [{ location, index, button }];
+});
+const projectedPin = new THREE.Vector3();
+const globeCenter = new THREE.Vector3();
+const cameraToPin = new THREE.Vector3();
+const pinNormal = new THREE.Vector3();
+let offerOrientation;
+
+function positionOfferPins(active, selection) {
+  offerGlobePins.hidden = !active;
+  if (!active) return;
+
+  globe.getWorldPosition(globeCenter);
+  camera.updateMatrixWorld();
+  for (const { index, location, button } of selectablePins) {
+    const selected = String(location.offer === selection);
+    if (button.getAttribute('aria-pressed') !== selected) button.setAttribute('aria-pressed', selected);
+
+    pins[index].userData.head.getWorldPosition(projectedPin);
+    pinNormal.subVectors(projectedPin, globeCenter);
+    cameraToPin.subVectors(camera.position, projectedPin);
+    const facingCamera = pinNormal.dot(cameraToPin) > 0;
+    projectedPin.project(camera);
+    const inViewport = Math.abs(projectedPin.x) < 0.98 && Math.abs(projectedPin.y) < 0.98;
+    button.hidden = !facingCamera || !inViewport;
+    if (button.hidden) continue;
+
+    const x = (projectedPin.x + 1) * window.innerWidth / 2;
+    const y = (1 - projectedPin.y) * window.innerHeight / 2;
+    button.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+  }
+}
+
+/* ---------------------------------------------------------
+   Smooth scrolling (Lenis) wired into ScrollTrigger
+--------------------------------------------------------- */
+let lenis = null;
+let scrollVel = 0;
+if (window.Lenis) {
+  lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true });
+  lenis.on('scroll', (e) => {
+    scrollVel = e.velocity || 0;
+    ScrollTrigger.update();
+  });
+  gsap.ticker.add((time) => lenis.raf(time * 1000));
+  gsap.ticker.lagSmoothing(0);
+  lenis.stop();
+}
+
+/* ---------------------------------------------------------
+   Scroll choreography
+--------------------------------------------------------- */
+const stTween = (from, to, trigger, start, end) => {
+  const proxy = { ...from };
+  const tw = gsap.fromTo(proxy, { ...from }, {
+    ...to,
+    ease: 'power1.inOut',
+    immediateRender: false,
+    scrollTrigger: { trigger, start, end, scrub: true },
+  });
+  segments.push({ proxy, st: tw.scrollTrigger });
+};
+const resolvePose = () => {
+  const y = window.scrollY;
+  let src = K.hero;
+  for (const seg of segments) if (y >= seg.st.start) src = seg.proxy;
+  Object.assign(S, src);
+
+  let focus = null;
+  let previousPose = K.featured;
+  let previousEnd = 0;
+  for (const view of sectionScenes) {
+    const end = view.trigger.start;
+    const start = Math.max(previousEnd, end - window.innerHeight * 0.66);
+    if (y < start) break;
+
+    const progress = THREE.MathUtils.clamp((y - start) / Math.max(1, end - start), 0, 1);
+    const blend = progress * progress * (3 - 2 * progress);
+    for (const key of Object.keys(view.pose)) S[key] = lerp(previousPose[key], view.pose[key], blend);
+    if (progress >= 0.66) focus = view;
+
+    if (progress < 1) break;
+    previousPose = view.pose;
+    previousEnd = end;
+  }
+
+  if (focus !== focusedScene) {
+    focusedScene = focus;
+    globeLocation.hidden = !focus;
+    globeLocation.textContent = focus?.location.name ?? '';
+  }
+};
+
+// hero -> about
+stTween(K.hero, K.about, '.about', 'top bottom', 'top top');
+// about -> first destination
+stTween(K.about, K.dests[0], '.destinations', 'top bottom', 'top top');
+
+// destinations: pinned, globe spins to each pin while cards swap
+const cards = gsap.utils.toArray('.dest-card');
+const progressItems = gsap.utils.toArray('#destProgress li');
+let activeDest = 0;
+gsap.set(cards[0], { autoAlpha: 1 });
+const setActiveDest = (i) => {
+  if (i === activeDest) return;
+  activeDest = i;
+  progressItems.forEach((li, k) => li.classList.toggle('active', k === i));
+};
+const destTl = gsap.timeline({
+  scrollTrigger: {
+    trigger: '.destinations',
+    start: 'top top',
+    end: () => '+=' + window.innerHeight * (DESTS.length - 1) * 0.9,
+    pin: true,
+    scrub: true,
+    onUpdate: (self) => setActiveDest(Math.min(DESTS.length - 1, Math.round(self.progress * (DESTS.length - 1)))),
+  },
+});
+const destProxy = { ...K.dests[0] };
+segments.push({ proxy: destProxy, st: destTl.scrollTrigger });
+for (let i = 1; i < DESTS.length; i++) {
+  const at = i - 1;
+  destTl
+    .fromTo(destProxy, { ...K.dests[i - 1] }, { ...K.dests[i], duration: 1, ease: 'power2.inOut', immediateRender: false }, at)
+    .to(cards[i - 1], { autoAlpha: 0, y: -40, scale: 0.96, duration: 0.35, ease: 'power2.in' }, at + 0.1)
+    .fromTo(cards[i], { autoAlpha: 0, y: 50, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.4, ease: 'power2.out', immediateRender: false }, at + 0.5);
+}
+
+// Keep the globe in view above the tour cards.
+stTween(lastDest, K.featured, '.experiences', 'top bottom', 'top top');
+
+// experiences: horizontal scroll
+const track = document.getElementById('expTrack');
+const trackDist = () => Math.max(0, track.scrollWidth - window.innerWidth);
+const experienceMedia = gsap.matchMedia();
+experienceMedia.add('(min-width: 721px)', () => {
+  gsap.to(track, {
+    x: () => -trackDist(),
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '.experiences',
+      start: 'top top',
+      end: () => '+=' + trackDist(),
+      pin: true,
+      scrub: 1,
+      invalidateOnRefresh: true,
+    },
+  });
+  gsap.from('.exp-card', {
+    y: 80, autoAlpha: 0, stagger: 0.08, duration: 1.1, ease: 'power3.out',
+    scrollTrigger: { trigger: '.experiences', start: 'top 60%', toggleActions: 'play none none reverse' },
+  });
+});
+experienceMedia.add('(max-width: 720px)', () => {
+  gsap.from('.exp-card', {
+    opacity: 0, stagger: 0.08, duration: 1.1, ease: 'power3.out',
+    scrollTrigger: { trigger: '.experiences', start: 'top 60%', toggleActions: 'play none none reverse' },
+  });
+});
+
+// Lead with an Indian destination for group trips, then spotlight examples
+// from each collection, the testimonials, and YaatriX's home office.
+const sectionStops = [
+  ['#group-holidays', 'New Delhi', 0.26],
+  ['#places', 'Maldives', 0.45],
+  ['#trip-styles', 'Nepal', 0.12],
+  ['#services', 'Singapore', 0.29],
+  ['#why', 'Sri Lanka', -0.06],
+  ['#offers', 'Ha Long Bay', 0.35],
+  ['#legacy', 'Hindaun, India', 0.53],
+  ['#reviews', 'Mumbai', 0.17],
+  ['#partners', 'New Delhi', 0.42],
+  ['#contact', 'Hindaun, India', 0.04],
+  ['.footer', 'Baku', 0.23],
+];
+let precedingPose = K.featured;
+for (const [selector, name, lift] of sectionStops) {
+  const section = document.querySelector(selector);
+  const pin = LOCATIONS.findIndex(location => location.name === name);
+  const location = LOCATIONS[pin];
+  const rotation = facingLocation(location, -DEST_YAW);
+  const pose = {
+    ...K.featured, ...rotation, rotY: unwrap(precedingPose.rotY, rotation.rotY),
+    dock: 1, lift, footer: section === footer ? 1 : 0,
+  };
+  sectionScenes.push({ section, location, pin, pose, trigger: ScrollTrigger.create({
+    trigger: section,
+    start: 'clamp(top 52%)',
+  }) });
+  precedingPose = pose;
+
+  const headings = section.querySelectorAll(':scope > .container > :is(.eyebrow, .section-title, .cta-title)');
+  if (headings.length) {
+    gsap.from(headings, {
+      y: 16, duration: 0.75, stagger: 0.08, ease: 'power3.out',
+      scrollTrigger: { trigger: section, start: 'top 80%' },
+    });
+  }
+}
+
+// hero content drifts away on scroll
+gsap.to('.hero-inner', {
+  y: -140, autoAlpha: 0, ease: 'none',
+  scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+});
+gsap.to('.scroll-hint', {
+  autoAlpha: 0, ease: 'none',
+  scrollTrigger: { trigger: '.hero', start: 'top top', end: '20% top', scrub: true },
+});
+
+// destination & experience headings
+gsap.from('.dest-head > *', {
+  y: 40, autoAlpha: 0, stagger: 0.1, duration: 1, ease: 'power3.out',
+  scrollTrigger: { trigger: '.destinations', start: 'top 70%', toggleActions: 'play none none reverse' },
+});
+gsap.from('.exp-head > *', {
+  y: 40, autoAlpha: 0, stagger: 0.1, duration: 1, ease: 'power3.out',
+  scrollTrigger: { trigger: '.experiences', start: 'top 70%', toggleActions: 'play none none reverse' },
+});
+// generic reveals
+gsap.utils.toArray('[data-reveal]').forEach((el) => {
+  gsap.from(el, {
+    y: 50, autoAlpha: 0, duration: 1, ease: 'power3.out',
+    scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none reverse' },
+  });
+});
+
+// counters
+gsap.utils.toArray('[data-count]').forEach((el) => {
+  const obj = { v: 0 };
+  gsap.to(obj, {
+    v: +el.dataset.count, duration: 2.2, ease: 'power3.out',
+    onUpdate: () => (el.textContent = Math.round(obj.v)),
+    scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+  });
+});
+
+// global progress (for plane/stars)
+let pageProgress = 0;
+ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (self) => (pageProgress = self.progress) });
+
+/* ---------------------------------------------------------
+   Nav behaviour + anchor links
+--------------------------------------------------------- */
+const nav = document.getElementById('nav');
+ScrollTrigger.create({
+  start: 0,
+  end: 'max',
+  onUpdate: (self) => {
+    const y = self.scroll();
+    nav.classList.toggle('scrolled', y > 40);
+    nav.classList.toggle('hidden', self.direction === 1 && y > 300 && !document.body.classList.contains('menu-open'));
+  },
+});
+
+document.querySelectorAll('[data-scroll]').forEach((a) => {
+  a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href');
+    const target = document.querySelector(id);
+    if (!target) return;
+    e.preventDefault();
+    document.body.classList.remove('menu-open');
+    if (lenis) lenis.scrollTo(target, { duration: 1.8 });
+    else target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+/* ---------------------------------------------------------
+   Hero text split + intro
+--------------------------------------------------------- */
+document.querySelectorAll('#heroTitle .line').forEach((line) => {
+  const nodes = [...line.childNodes];
+  line.innerHTML = '';
+  nodes.forEach((node) => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      node.textContent.split(/(\s+)/).forEach((chunk) => {
+        if (!chunk) return;
+        if (/^\s+$/.test(chunk)) return line.appendChild(document.createTextNode(' '));
+        const w = document.createElement('span');
+        w.className = 'word';
+        w.textContent = chunk;
+        line.appendChild(w);
+      });
+    } else {
+      const w = document.createElement('span');
+      w.className = 'word';
+      w.appendChild(node);
+      line.appendChild(w);
+    }
+  });
+});
+gsap.set('.hero-title .word', { yPercent: 115 });
+gsap.set('.hero-anim', { autoAlpha: 0, y: 30 });
+gsap.set('.nav', { autoAlpha: 0, y: -20 });
+
+function intro() {
+  const tl = gsap.timeline();
+  tl.to(INTRO, { intro: 1, duration: 2.2, ease: 'expo.out' }, 0)
+    .to(INTRO, { introRot: 0, duration: 2.6, ease: 'expo.out' }, 0)
+    .to('.hero-title .word', { yPercent: 0, duration: 1.3, stagger: 0.07, ease: 'expo.out' }, 0.25)
+    .to('.hero-anim', { autoAlpha: 1, y: 0, duration: 1, stagger: 0.1, ease: 'power3.out' }, 0.7)
+    .to('.nav', { autoAlpha: 1, y: 0, duration: 1, ease: 'power3.out' }, 0.9);
+}
+
+/* ---------------------------------------------------------
+   Loader
+--------------------------------------------------------- */
+document.body.classList.add('loading');
+(function runLoader() {
+  const bar = document.getElementById('loaderBar');
+  const pct = document.getElementById('loaderPct');
+  const p = { v: 0 };
+  const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+  gsap.to(p, {
+    v: 100, duration: 1.6, ease: 'power2.inOut',
+    onUpdate: () => {
+      bar.style.width = p.v + '%';
+      pct.textContent = Math.round(p.v) + '%';
+    },
+    onComplete: () => {
+      fontsReady.then(() => {
+        gsap.to('#loader', {
+          yPercent: -100, duration: 1.1, ease: 'expo.inOut',
+          onComplete: () => {
+            document.getElementById('loader')?.remove();
+            window.__nomadiaReady = true;
+            document.body.classList.add('scene-ready');
+            document.body.classList.remove('loading');
+            lenis && lenis.start();
+            ScrollTrigger.refresh();
+          },
+        });
+        gsap.delayedCall(0.45, intro);
+      });
+    },
+  });
+})();
+
+/* ---------------------------------------------------------
+   Pointer parallax
+--------------------------------------------------------- */
+const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
+window.addEventListener('pointermove', (e) => {
+  pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+  pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
+});
+
+/* ---------------------------------------------------------
+   Render loop
+--------------------------------------------------------- */
+const clock = new THREE.Clock();
+const maxGlobeLayoutWidth = 1500;
+const wrapPi = (a) => a - TAU * Math.floor((a + Math.PI) / TAU);
+let spin = 0;
+let planeAngle = 0;
+const tmp = {
+  p: new THREE.Vector3(),
+  fwd: new THREE.Vector3(),
+  up: new THREE.Vector3(),
+  right: new THREE.Vector3(),
+  m: new THREE.Matrix4(),
+  qRoll: new THREE.Quaternion(),
+  zAxis: new THREE.Vector3(0, 0, 1),
+};
+
+function tick() {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const t = clock.elapsedTime;
+  const mobile = window.innerWidth < 720;
+  resolvePose();
+
+  // Keep the globe anchored to the centered desktop layout, even on ultrawide screens.
+  const viewportWidth = window.innerWidth;
+  const layoutWidth = Math.min(viewportWidth, maxGlobeLayoutWidth);
+  const compactDock = layoutWidth < 1024;
+  const cameraDistance = 8;
+  const viewHeight = 2 * cameraDistance * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const unitsPerPixel = viewHeight / window.innerHeight;
+  const heroScale = mobile ? 0.66 : 0.86;
+  const widthLimit = layoutWidth * (mobile ? 0.4 : compactDock ? 0.76 : 0.42);
+  const diameter = Math.min(R * 2 * heroScale / unitsPerPixel, widthLimit);
+  const globeScale = diameter * unitsPerPixel / (R * 2);
+  const inset = diameter / 2 + (compactDock ? 24 : 38);
+  const dockX = (layoutWidth / 2 - inset) * unitsPerPixel * (compactDock ? 1 : -1);
+  const dockY = mobile
+    ? (window.innerHeight / 2 - diameter / 2 - 82) * unitsPerPixel
+    : compactDock ? (diameter * 0.64 + 42 - window.innerHeight / 2) * unitsPerPixel : S.lift;
+  const maxX = Math.max(0, (layoutWidth / 2 - diameter / 2 - 12) * unitsPerPixel);
+  const maxY = Math.max(0, (window.innerHeight / 2 - diameter / 2 - 12) * unitsPerPixel);
+  const footerGlobe = S.footer > 0.5;
+  canvas.classList.toggle('footer-globe', footerGlobe);
+  let targetY = dockY;
+  let targetScale = globeScale;
+  if (S.footer > 0) {
+    const bounds = footer.getBoundingClientRect();
+    const visibleTop = THREE.MathUtils.clamp(bounds.top, 0, window.innerHeight);
+    const visibleBottom = THREE.MathUtils.clamp(bounds.bottom, 0, window.innerHeight);
+    const centerY = (visibleTop + visibleBottom) / 2;
+    targetY = lerp(dockY, (window.innerHeight / 2 - centerY) * unitsPerPixel, S.footer);
+    const footerDiameter = Math.max(diameter, Math.min(layoutWidth * 0.74, window.innerHeight * 0.96));
+    targetScale = lerp(globeScale, footerDiameter * unitsPerPixel / (R * 2), S.footer);
+  }
+  world.position.set(
+    lerp(THREE.MathUtils.clamp(mobile ? S.mx : S.x, -maxX, maxX), dockX * (1 - S.footer), S.dock),
+    lerp(mobile ? dockY : THREE.MathUtils.clamp(S.y, -maxY, maxY), targetY, S.dock) + Math.sin(t * 0.6) * 0.04,
+    0
+  );
+  world.scale.setScalar(targetScale * INTRO.intro);
+
+  const pickingOffer = focusedScene?.section === offersSection;
+  const selectedPin = pickingOffer
+    ? selectablePins.find(({ location }) => location.offer === offerPlansElement.dataset.activeOffer)
+    : undefined;
+  const offerRotation = selectedPin ? facingLocation(selectedPin.location, -DEST_YAW) : S;
+  if (pickingOffer) {
+    offerOrientation ??= { rotY: S.rotY, rotX: S.rotX };
+    const blend = 1 - Math.exp(-dt * 6);
+    offerOrientation.rotY = lerp(offerOrientation.rotY, unwrap(offerOrientation.rotY, offerRotation.rotY), blend);
+    offerOrientation.rotX = lerp(offerOrientation.rotX, offerRotation.rotX, blend);
+  } else {
+    offerOrientation = undefined;
+  }
+
+  // globe rotation: idle spin fades out while "locked" on destinations
+  spin += dt * 0.1 * (1 - S.lock);
+  globe.rotation.y = (offerOrientation?.rotY ?? S.rotY) + INTRO.introRot + wrapPi(spin) * (1 - S.lock) * (1 - S.dock)
+    + Math.sin(t * 0.48) * (0.045 * S.lock + 0.11 * S.dock);
+  globe.rotation.x = offerOrientation?.rotX ?? S.rotX;
+  clouds.rotation.y += dt * 0.035;
+
+  if (focusedScene) {
+    const name = selectedPin?.location.name ?? focusedScene.location.name;
+    if (globeLocation.textContent !== name) globeLocation.textContent = name;
+    globeLocation.style.left = `${viewportWidth / 2 + dockX / unitsPerPixel}px`;
+    globeLocation.style.top = `${window.innerHeight / 2 - dockY / unitsPerPixel + diameter * 0.64}px`;
+  }
+
+  // pins: pulse + highlight active destination
+  pins.forEach((pin, i) => {
+    const ud = pin.userData;
+    const highlighted = selectedPin ? i === selectedPin.index
+      : focusedScene ? i === focusedScene.pin : S.lock > 0.5 && i === activeDest;
+    pin.visible = pickingOffer ? Boolean(LOCATIONS[i].offer) : i < DESTS.length || highlighted;
+    const target = highlighted ? 1 : 0;
+    ud.active += (target - ud.active) * 0.08;
+    const k = (t * 0.7 + i * 0.2) % 1;
+    ud.ring.scale.setScalar(1 + k * (2 + ud.active * 2.5));
+    ud.ring.material.opacity = (1 - k) * (0.5 + ud.active * 0.5);
+    ud.head.scale.setScalar(1 + ud.active * 0.7 + Math.sin(t * 4) * 0.06 * ud.active);
+  });
+
+  // airplane orbit
+  const speed = 0.32 + Math.min(Math.abs(scrollVel) * 0.02, 1.2);
+  planeAngle += dt * speed;
+  const a = planeAngle + pageProgress * TAU;
+  const orbitR = R * 1.32 + Math.sin(t * 1.8) * 0.03;
+  tmp.p.copy(orbitU).multiplyScalar(Math.cos(a) * orbitR).addScaledVector(orbitV, Math.sin(a) * orbitR);
+  tmp.fwd.copy(orbitU).multiplyScalar(-Math.sin(a)).addScaledVector(orbitV, Math.cos(a)).normalize();
+  tmp.up.copy(tmp.p).normalize();
+  tmp.right.crossVectors(tmp.up, tmp.fwd).normalize();
+  tmp.up.crossVectors(tmp.fwd, tmp.right).normalize();
+  tmp.m.makeBasis(tmp.right, tmp.up, tmp.fwd);
+  plane.position.copy(tmp.p);
+  plane.quaternion.setFromRotationMatrix(tmp.m);
+  tmp.qRoll.setFromAxisAngle(tmp.zAxis, -0.22 + Math.sin(t * 1.3) * 0.08);
+  plane.quaternion.multiply(tmp.qRoll);
+
+  // Sample the orbit behind the plane so a scroll jump cannot draw a line across the globe.
+  for (let i = 0; i < TRAIL; i++) {
+    const angle = a - 0.05 - i * 0.009;
+    tmp.p.copy(orbitU).multiplyScalar(Math.cos(angle) * orbitR).addScaledVector(orbitV, Math.sin(angle) * orbitR);
+    tmp.p.toArray(trailPos, i * 3);
+  }
+  trailGeo.attributes.position.needsUpdate = true;
+
+  // stars drift
+  stars.rotation.y = t * 0.006 + pageProgress * 0.6;
+  stars.rotation.x = pageProgress * 0.3;
+
+  // camera with pointer parallax
+  pointer.sx += (pointer.x - pointer.sx) * 0.05;
+  pointer.sy += (pointer.y - pointer.sy) * 0.05;
+  camera.position.set(pointer.sx * 0.35 * (1 - S.dock), -pointer.sy * 0.22 * (1 - S.dock), cameraDistance);
+  camera.lookAt(0, 0, 0);
+
+  positionOfferPins(pickingOffer, offerPlansElement.dataset.activeOffer);
+  renderer.render(scene, camera);
+  requestAnimationFrame(tick);
+}
+tick();
+
+// Offer filtering, expanded reviews and late-loading images can move later section stops.
+const pageContent = document.querySelector('main');
+let contentHeight = pageContent.offsetHeight;
+new ResizeObserver(() => {
+  const height = pageContent.offsetHeight;
+  if (height === contentHeight) return;
+  contentHeight = height;
+  if (window.__nomadiaReady === true) requestAnimationFrame(() => ScrollTrigger.refresh(true));
+}).observe(pageContent);
+
+/* ---------------------------------------------------------
+   Resize
+--------------------------------------------------------- */
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+});
+
+  </script>
+</body>
+</html>
